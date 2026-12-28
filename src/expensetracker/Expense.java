@@ -5,9 +5,9 @@ public class Expense {
 	private String category;
 	private String date;
 	private String description;
-	private String amount;
+	private double amount;
 
-	public Expense(String category, String date, String description, String amount) {
+	public Expense(String category, String date, String description, double amount) {
 		this.category = category;
 		this.date = date;
 		this.description = description;
@@ -26,8 +26,13 @@ public class Expense {
 			return description;
 	}
 	
-	public String getAmount() {
+	public double getAmount() {
 		return amount;
+	}
+	
+	@Override
+	public String toString() {
+		return category + ", " + date+ ", " + description + ", " + amount; 
 	}
 	
 	
