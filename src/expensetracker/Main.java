@@ -1,27 +1,51 @@
 package expensetracker;
 
+import java.util.Scanner;
+
 public class Main {
-
 	public static void main(String[] args) {
-		
-		
-	Expense one = new Expense ("gas", "2026","heating",200);
-	Expense two = new Expense ("phone", "2023","bill",10);
-	Expense three = new Expense ("water", "2016","plumbing",400);
-	
-	ExpenseManager manager = new ExpenseManager ();
-	
-	manager.addExpense(one);
-	manager.addExpense(two);
-	manager.addExpense(three);
 
-	manager.list(); 
-	
-		
-		
-		
-		
+		Scanner scanner = new Scanner(System.in);
 
+		Expense one = new Expense("gas", "2026", "heating", 200);
+//		Expense two = new Expense("phone", "2023", "bill", 10);
+//		Expense three = new Expense("water", "2016", "plumbing", 400);
+
+		ExpenseManager manager = new ExpenseManager();
+
+		manager.addExpense(one);
+//		manager.addExpense(two);
+//		manager.addExpense(three);
+
+		manager.list();
+
+		while (true) {
+			System.out.println("Add an Expense?(enter 1)\nView all Expenses?(enter 2)\nTo Quit(enter 0) ");
+			String Strinput = scanner.nextLine();
+			try {
+				int input = Integer.parseInt(Strinput);
+				if (input == 1) {
+					System.out.println("Enter Category");
+					String inputCat = scanner.nextLine();
+					System.out.println("Enter Date");
+					String inputDate = scanner.nextLine();
+					System.out.println("Enter Description");
+					String inputDesc = scanner.nextLine();
+					System.out.println("Enter Amount");
+					double inputAmt = scanner.nextDouble();
+					Expense four = new Expense(inputCat, inputDate, inputDesc, inputAmt);
+					manager.addExpense(four);
+				} else if (input == 2) {
+					manager.list();
+				} else if (input == 0) {
+					break;
+				}
+			} catch (Exception e) {
+
+			}
+
+			
+
+		}
 	}
-
 }

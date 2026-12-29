@@ -10,9 +10,10 @@ public class ExpenseManager {
 		expenses.add(e);
 	}
 
-	public void list (){
-		for(int i = 0; i < expenses.size(); i++) {
+	public void list() {
+		for (int i = 0; i < expenses.size(); i++) {
 			System.out.println(expenses.get(i));
 		}
 	}
+
 }
