@@ -41,8 +41,8 @@ public class Main {
 				} else if (input == 0) {
 					break;
 				}
-			} catch (Exception e) {
-
+			} catch (NumberFormatException e) {
+				System.out.println("Error:\nPlease Enter 1, 2 or 0\n");
 			}
 
 			
