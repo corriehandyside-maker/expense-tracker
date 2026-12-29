@@ -31,21 +31,38 @@ public class Main {
 					String inputDate = scanner.nextLine();
 					System.out.println("Enter Description");
 					String inputDesc = scanner.nextLine();
-					System.out.println("Enter Amount");
-					String strInputAmt = scanner.nextLine();
-					double inputAmt = Double.parseDouble(strInputAmt);
+					double inputAmt = getAmount(scanner);
 					Expense four = new Expense(inputCat, inputDate, inputDesc, inputAmt);
 					manager.addExpense(four);
 				} else if (input == 2) {
 					manager.list();
 				} else if (input == 0) {
 					break;
-				} else System.out.println("Error:\nPlease Enter 1, 2 or 0\n");
+				} else
+					System.out.println("Error:\nPlease Enter 1, 2 or 0\n");
 			} catch (NumberFormatException e) {
 				System.out.println("Error:\nPlease Enter 1, 2 or 0\n");
 			}
 
-			
+		}
+	}
+
+	static double getAmount(Scanner scanner) {
+		while (true) {
+			System.out.println("Enter Amount");
+			String strInputAmt = scanner.nextLine();
+			double inputAmt = Double.parseDouble(strInputAmt);
+
+			try {
+
+				if (inputAmt > 0) {
+					return inputAmt;
+				}
+				System.out.println("Error:\nMust be positive number");
+
+			} catch (NumberFormatException e) {
+				System.out.println("Thats not a number");
+			}
 
 		}
 	}
