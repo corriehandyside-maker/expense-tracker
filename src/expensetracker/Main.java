@@ -40,7 +40,7 @@ public class Main {
 					manager.list();
 				} else if (input == 0) {
 					break;
-				}
+				} else System.out.println("Error:\nPlease Enter 1, 2 or 0\n");
 			} catch (NumberFormatException e) {
 				System.out.println("Error:\nPlease Enter 1, 2 or 0\n");
 			}
