@@ -32,7 +32,8 @@ public class Main {
 					System.out.println("Enter Description");
 					String inputDesc = scanner.nextLine();
 					System.out.println("Enter Amount");
-					double inputAmt = scanner.nextDouble();
+					String strInputAmt = scanner.nextLine();
+					double inputAmt = Double.parseDouble(strInputAmt);
 					Expense four = new Expense(inputCat, inputDate, inputDesc, inputAmt);
 					manager.addExpense(four);
 				} else if (input == 2) {
