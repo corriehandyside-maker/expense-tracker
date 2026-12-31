@@ -21,19 +21,19 @@ public class Main {
 
 		while (true) {
 			System.out.println("Add an Expense?(enter 1)\nView all Expenses?(enter 2)\nTo Quit(enter 0) ");
-			String Strinput = scanner.nextLine();
+			String menuText = scanner.nextLine();
 			try {
-				int input = Integer.parseInt(Strinput);
+				int input = Integer.parseInt(menuText);
 				if (input == 1) {
 					System.out.println("Enter Category");
-					String inputCat = scanner.nextLine();
+					String category = scanner.nextLine();
 					System.out.println("Enter Date");
-					String inputDate = scanner.nextLine();
+					String date = scanner.nextLine();
 					System.out.println("Enter Description");
-					String inputDesc = scanner.nextLine();
-					double inputAmt = getAmount(scanner);
-					Expense four = new Expense(inputCat, inputDate, inputDesc, inputAmt);
-					manager.addExpense(four);
+					String description = scanner.nextLine();
+					double amount = getAmount(scanner);
+					Expense newExpense = new Expense(category, date, description, amount);
+					manager.addExpense(newExpense);
 				} else if (input == 2) {
 					manager.list();
 				} else if (input == 0) {
@@ -50,15 +50,15 @@ public class Main {
 	static double getAmount(Scanner scanner) {
 		while (true) {
 			System.out.println("Enter Amount");
-			String strInputAmt = scanner.nextLine();
-			double inputAmt = Double.parseDouble(strInputAmt);
+			String amountText = scanner.nextLine();
+			double amount = Double.parseDouble(amountText);
 
 			try {
 
-				if (inputAmt > 0) {
-					return inputAmt;
+				if (amount > 0) {
+					return amount;
 				}
-				System.out.println("Error:\nMust be positive number");
+				System.out.println("Error:\nust be positive number");
 
 			} catch (NumberFormatException e) {
 				System.out.println("Thats not a number");
